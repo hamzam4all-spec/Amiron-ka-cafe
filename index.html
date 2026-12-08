@@ -1,0 +1,466 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amiron ka cafe | Muhammad Hamza Khalid</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #faf6ef;
+    color: #493326;
+}
+
+header {
+    min-height: 100vh;
+    background:
+    linear-gradient(rgba(25,18,12,.55),rgba(25,18,12,.55)),
+    url('000.jpg')
+    center/cover;
+    color: white;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #d9b98c;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+}
+
+.hero {
+    text-align: center;
+    padding: 160px 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 7vw, 75px);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #a87850;
+    color: white;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn:hover {
+    background: #805536;
+}
+
+section {
+    padding: 85px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: #806d5e;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.about p {
+    line-height: 1.9;
+    color: #806d5e;
+    margin-bottom: 20px;
+}
+
+.menu-section {
+    background: #eee5d8;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.menu-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.menu-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.menu-card h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 15px 0 8px;
+}
+
+.menu-card p {
+    color: #806d5e;
+    font-size: 14px;
+}
+
+.price {
+    color: #a87850;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 25s0px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.reviews {
+    background: #eee5d8;
+    text-align: center;
+}
+
+.review-card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+.review-card h3 {
+    margin-top: 15px;
+}
+
+.reservation {
+    max-width: 650px;
+    margin: auto;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea, select {
+    padding: 14px;
+    border: 1px solid #d5c5b4;
+    background: white;
+    font: inherit;
+    width: 100%;
+}
+
+footer {
+    background: #30231b;
+    color: white;
+    text-align: center;
+    padding: 45px 15px;
+}
+
+footer h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px;
+}
+
+footer p {
+    margin: 8px 0;
+    color: #d5c5b4;
+}
+
+@media(max-width: 750px) {
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 75px;
+        right: 5%;
+        background: #493326;
+        padding: 20px;
+        flex-direction: column;
+        width: 200px;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-grid, .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 130px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header id="home">
+
+<nav>
+    <div class="logo">Amiron ka cafe ☕</div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <ul id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+    </ul>
+</nav>
+
+<div class="hero">
+    <h1>More Than Just Coffee</h1>
+    <p>ONLY SHOW YOUR FACE WHEN YOU HAVE MONEY.OTHER THAN THAT YOU CAN  LIVE YOUR POOR LIFE.</p>
+    <a href="#menu" class="btn">Explore Our Menu</a>
+</div>
+
+</header>
+<section id="about">
+
+<div class="about">
+
+    <div>
+        <h2>Welcome to Amiron ka cafe</h2>
+
+        <p>
+        Welcome to Amiron ka cafe , a place where every cup
+        tells a story. We believe that coffee is more than
+        a drink. It is an experience that brings people
+        together.
+        </p>
+
+        <p>
+        From freshly brewed coffee to delicious desserts,
+        we aim to make every visit memorable.
+        </p>
+
+        <p><strong>Owner: Muhammad Hamza Khalid</strong></p>
+    </div>
+
+    <img src="010.webp"
+    alt="Cozy café interior">
+
+</div>
+
+</section>
+
+<!-- MENU SECTION -->
+
+<section id="menu" class="menu-section">
+
+<div class="section-title">
+    <h2>Our Special Menu</h2>
+    <p>Freshly prepared with love.</p>
+</div>
+
+<div class="menu-grid">
+
+<div class="menu-card">
+    <img src="004.jpg" alt="Coffee">
+    <h3>Cappuccino</h3>
+    <p>Rich espresso with creamy milk foam.</p>
+    <div class="price">Rs. 450</div>
+</div>
+
+<div class="menu-card">
+    <img src="005.jpg" alt="Iced coffee">
+    <h3>Iced Coffee</h3>
+    <p>Refreshing chilled coffee.</p>
+    <div class="price">Rs. 500</div>
+</div>
+
+<div class="menu-card">
+    <img src="006.jpg" alt="Chocolate cake">
+    <h3>Chocolate Cake</h3>
+    <p>Delicious chocolate dessert.</p>
+    <div class="price">Rs. 600</div>
+</div>
+
+<div class="menu-card">
+    <img src="007.jpg" alt="Croissant">
+    <h3>Butter Croissant</h3>
+    <p>Fresh and crispy bakery treat.</p>
+    <div class="price">Rs. 350</div>
+</div>
+
+<div class="menu-card">
+    <img src="008.webp" alt="Latte">
+    <h3>Classic offer</h3>
+    <p>Smooth espresso with steamed milk.</p>
+    <div class="price">Rs. 480</div>
+</div>
+
+<div class="menu-card">
+    <img src="009.jpg" alt="Dessert">
+    <h3>Apstein special offer</h3>
+    <p>A sweet treat for your day.</p>
+    <div class="price">Rs. 550</div>
+</div>
+
+</div>
+
+</section>
+<section id="gallery">
+
+<div class="section-title">
+    <h2>Our Café Gallery</h2>
+    <p>A little glimpse of our cozy world.</p>
+</div>
+
+<div class="gallery">
+    <img src="001.jpg" alt="Cafe chief guest">
+    <img src="002.webp" alt="Cafe security incharge">
+    <img src="003.jpg" alt="our Brand Ambassader">
+</div>
+
+</section>
+
+<section class="reviews">
+
+<div class="section-title">
+    <h2>Customer Reviews</h2>
+    <p>Our customers make us Rich.</p>
+</div>
+
+<div class="grid">
+    <div class="review-card">
+        <p>"Beautiful atmosphere and amazing coffee. Definitely coming back!"</p>
+        <h3>Apstein</h3>
+    </div>
+
+    <div class="review-card">
+        <p>"The desserts are wonderful and the staff is very welcoming."</p>
+        <h3>Ali</h3>
+    </div>
+</div>
+
+</section>
+<footer>
+
+<h2>Amiron ka Cafe ☕</h2>
+
+<p>Good Coffee. Good People. Good Memories.</p>
+
+<p>Website Owner: Muhammad Hamza Khalid</p>
+
+<p>© 2026 Amiron ka cafe. All Rights Reserved.</p>
+
+</footer>
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll("#navLinks a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("show");
+    });
+});
+
+document.getElementById("reservationForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    document.getElementById("formMessage").textContent =
+    "Thank you! Your demo reservation request has been received.";
+
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
